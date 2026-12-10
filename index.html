@@ -1,104 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ORVO | Business Automation</title>
+<title>ORVO — Business Operating System</title>
 
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- SPLASH SCREEN -->
+<!-- SPLASH -->
 
-<section id="splash" class="screen">
-    <img src="logo.webp" class="main-logo">
+<section id="splash" class="screen splash">
 
-    <h1>orvo</h1>
+    <img src="logo.svg" class="hero-logo">
 
-    <p>Automate. Organize. Grow.</p>
+    <h1>orvo<span>.</span></h1>
 
-    <button onclick="showScreen('auth')">
-        Get Started →
+    <p>One platform. Every possibility.</p>
+
+    <div class="splash-line"></div>
+
+    <button class="gradient-btn" onclick="showScreen('auth')">
+        Get Started <span>→</span>
     </button>
+
+    <small>THE FUTURE OF BUSINESS MANAGEMENT</small>
+
 </section>
 
 
-<!-- AUTHENTICATION -->
+<!-- AUTH -->
 
-<section id="auth" class="screen hidden">
+<section id="auth" class="screen hidden auth-screen">
 
     <div class="auth-box">
 
-        <img src="logo.webp" class="small-logo">
+        <img src="logo.svg" class="auth-logo">
 
         <h1>Welcome to ORVO</h1>
 
-        <p>Your business. One intelligent platform.</p>
+        <p>Your business deserves better tools.</p>
 
         <div class="tabs">
-            <button onclick="setMode('login')" id="loginTab" class="active">
-                Login
-            </button>
 
-            <button onclick="setMode('signup')" id="signupTab">
-                Sign Up
-            </button>
+            <button id="loginTab" class="active"
+            onclick="setMode('login')">Login</button>
+
+            <button id="signupTab"
+            onclick="setMode('signup')">Create account</button>
+
         </div>
 
         <div id="signupFields" class="hidden">
-            <input id="name" type="text" placeholder="Full Name">
+            <label>Full name</label>
+            <input id="name" placeholder="Enter your name">
         </div>
 
-        <input id="email" type="email" placeholder="Email Address">
+        <label>Email address</label>
+        <input id="email" type="email" placeholder="you@example.com">
 
-        <input id="password" type="password" placeholder="Password">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password">
 
-        <button class="primary-btn" onclick="authenticate()">
+        <button class="gradient-btn full-btn" onclick="authenticate()">
             Continue →
         </button>
 
         <p id="authMessage"></p>
 
-        <small>By continuing, you agree to use ORVO responsibly.</small>
+        <small>Secure your business. Simplify your work.</small>
 
     </div>
 
 </section>
 
 
-<!-- INDUSTRY SELECTION -->
+<!-- INDUSTRY -->
 
-<section id="industry" class="screen hidden">
+<section id="industry" class="screen hidden industry-screen">
 
     <div class="industry-container">
 
-        <h1>Let's personalize ORVO.</h1>
+        <img src="logo.svg" class="auth-logo">
 
-        <p>Which industry describes your business?</p>
+        <h1>What does your business do?</h1>
+
+        <p>Choose your industry to personalize your ORVO workspace.</p>
 
         <div class="industry-grid">
 
-            <button onclick="selectIndustry('Manufacturing')">🏭 Manufacturing</button>
+            <button onclick="selectIndustry('Manufacturing')">🏭 <span>Manufacturing</span></button>
 
-            <button onclick="selectIndustry('Retail')">🛍️ Retail & E-commerce</button>
+            <button onclick="selectIndustry('Retail')">🛍️ <span>Retail & E-commerce</span></button>
 
-            <button onclick="selectIndustry('Healthcare')">🏥 Healthcare</button>
+            <button onclick="selectIndustry('Healthcare')">🏥 <span>Healthcare</span></button>
 
-            <button onclick="selectIndustry('Education')">🎓 Education</button>
+            <button onclick="selectIndustry('Education')">🎓 <span>Education</span></button>
 
-            <button onclick="selectIndustry('Technology')">💻 Technology</button>
+            <button onclick="selectIndustry('Technology')">💻 <span>Technology</span></button>
 
-            <button onclick="selectIndustry('Finance')">💰 Finance</button>
+            <button onclick="selectIndustry('Finance')">💰 <span>Finance</span></button>
 
-            <button onclick="selectIndustry('Hospitality')">🏨 Hospitality</button>
+            <button onclick="selectIndustry('Hospitality')">🏨 <span>Hospitality</span></button>
 
-            <button onclick="selectIndustry('Other')">🌐 Other Services</button>
+            <button onclick="selectIndustry('Other')">🌐 <span>Other Services</span></button>
 
         </div>
 
@@ -107,38 +115,36 @@
 </section>
 
 
-<!-- MAIN DASHBOARD -->
+<!-- DASHBOARD -->
 
 <section id="dashboard" class="screen hidden">
 
     <aside class="sidebar">
 
         <div class="brand">
-            <img src="logo.webp">
-            <span>orvo</span>
+            <img src="logo.svg">
+            <span>orvo<span class="blue">.</span></span>
         </div>
 
-        <p class="menu-label">WORKSPACE</p>
+        <div class="menu-label">WORKSPACE</div>
 
-        <button onclick="navigate('overview')">⌂ Overview</button>
+        <button onclick="navigate('overview')">⌂ &nbsp; Overview</button>
+        <button onclick="navigate('tasks')">✓ &nbsp; Tasks</button>
+        <button onclick="navigate('clients')">♧ &nbsp; Clients</button>
+        <button onclick="navigate('workflows')">⚡ &nbsp; Automations</button>
+        <button onclick="navigate('reports')">▤ &nbsp; Reports</button>
 
-        <button onclick="navigate('tasks')">✓ Tasks</button>
+        <div class="menu-label">PREFERENCES</div>
 
-        <button onclick="navigate('clients')">♧ Clients</button>
+        <button onclick="navigate('settings')">⚙ &nbsp; Settings</button>
+        <button onclick="logout()">↪ &nbsp; Logout</button>
 
-        <button onclick="navigate('workflows')">⚡ Automations</button>
-
-        <button onclick="navigate('reports')">▤ Reports</button>
-
-        <p class="menu-label">ACCOUNT</p>
-
-        <button onclick="navigate('settings')">⚙ Settings</button>
-
-        <button onclick="logout()">↪ Logout</button>
-
-        <div class="sidebar-bottom">
-            <span>ORVO</span>
-            <small>Business OS v1.0</small>
+        <div class="sidebar-footer">
+            <img src="logo.svg">
+            <div>
+                <b>ORVO</b>
+                <small>Business OS · v1.0</small>
+            </div>
         </div>
 
     </aside>
@@ -149,8 +155,9 @@
         <header>
 
             <div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
                 <h2 id="pageTitle">Overview</h2>
-                <p>Welcome back to your workspace.</p>
+                <p>Your business, under control.</p>
             </div>
 
             <div class="user-profile">
@@ -166,12 +173,29 @@
         <div id="overviewPage" class="page">
 
             <div class="welcome-banner">
+
                 <div>
-                    <span>YOUR BUSINESS COMMAND CENTER</span>
-                    <h1>Manage everything.<br>From one place.</h1>
-                    <p>Make your business operations simpler with ORVO.</p>
+                    <span class="eyebrow">WELCOME TO YOUR COMMAND CENTER</span>
+
+                    <h1>Everything.<br>
+                    Connected.</h1>
+
+                    <p>Manage your business operations from one intelligent workspace.</p>
+
+                    <button class="gradient-btn"
+                    onclick="navigate('workflows')">
+                        Explore Automations →
+                    </button>
                 </div>
-                <img src="logo.webp">
+
+                <img src="logo.svg">
+
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Business Overview</h2>
+                <span>LIVE WORKSPACE DATA</span>
             </div>
 
 
@@ -180,7 +204,7 @@
                 <div class="stat-card">
                     <span>Total Tasks</span>
                     <h2 id="totalTasks">0</h2>
-                    <small>All your activities</small>
+                    <small>All activities</small>
                 </div>
 
                 <div class="stat-card">
@@ -198,7 +222,7 @@
                 <div class="stat-card">
                     <span>Automations</span>
                     <h2 id="totalWorkflows">0</h2>
-                    <small>Active workflows</small>
+                    <small>Enabled workflows</small>
                 </div>
 
             </div>
@@ -213,19 +237,19 @@
                 <button onclick="navigate('tasks')">
                     <span>＋</span>
                     <b>Create Task</b>
-                    <small>Manage your work</small>
+                    <small>Organize your activities</small>
                 </button>
 
                 <button onclick="navigate('clients')">
                     <span>♧</span>
                     <b>Add Client</b>
-                    <small>Manage customers</small>
+                    <small>Manage relationships</small>
                 </button>
 
                 <button onclick="navigate('workflows')">
                     <span>⚡</span>
-                    <b>New Automation</b>
-                    <small>Create a workflow</small>
+                    <b>Automation Center</b>
+                    <small>Explore workflows</small>
                 </button>
 
             </div>
@@ -237,12 +261,10 @@
 
         <div id="tasksPage" class="page hidden">
 
-            <div class="section-heading">
-                <h2>Task Management</h2>
-            </div>
+            <h2>Task Management</h2>
 
             <div class="input-row">
-                <input id="taskInput" placeholder="Enter a new task...">
+                <input id="taskInput" placeholder="What needs to be done?">
                 <button onclick="addTask()">+ Add Task</button>
             </div>
 
@@ -255,12 +277,10 @@
 
         <div id="clientsPage" class="page hidden">
 
-            <div class="section-heading">
-                <h2>Client Management</h2>
-            </div>
+            <h2>Client Management</h2>
 
             <div class="input-row">
-                <input id="clientInput" placeholder="Enter client name...">
+                <input id="clientInput" placeholder="Enter client name">
                 <button onclick="addClient()">+ Add Client</button>
             </div>
 
@@ -273,33 +293,22 @@
 
         <div id="workflowsPage" class="page hidden">
 
-            <div class="section-heading">
-                <h2>Automation Center</h2>
-                <p>Create and manage your business workflows.</p>
-            </div>
+            <h2>Automation Center</h2>
 
             <div class="automation-card">
-
                 <h3>Daily Task Reminder</h3>
-
-                <p>Automatically display your pending tasks when you open ORVO.</p>
-
+                <p>Display pending tasks when you open your workspace.</p>
                 <button onclick="toggleWorkflow('reminder')">
                     <span id="reminderStatus">Activate</span>
                 </button>
-
             </div>
 
             <div class="automation-card">
-
                 <h3>Task Completion Tracker</h3>
-
-                <p>Track completed tasks automatically.</p>
-
+                <p>Track your completed business activities.</p>
                 <button onclick="toggleWorkflow('tracker')">
                     <span id="trackerStatus">Activate</span>
                 </button>
-
             </div>
 
         </div>
@@ -309,11 +318,12 @@
 
         <div id="reportsPage" class="page hidden">
 
-            <h2>Business Reports</h2>
+            <h2>Business Analytics</h2>
 
             <div class="stat-card">
                 <span>Task Completion Rate</span>
                 <h2 id="completionRate">0%</h2>
+
                 <div class="progress">
                     <div id="progressBar"></div>
                 </div>
@@ -326,10 +336,10 @@
 
         <div id="settingsPage" class="page hidden">
 
-            <h2>Settings</h2>
+            <h2>Workspace Settings</h2>
 
             <div class="stat-card">
-                <h3>Workspace Information</h3>
+                <h3>Account Information</h3>
                 <p id="settingsUser"></p>
                 <p id="settingsIndustry"></p>
             </div>
@@ -340,6 +350,10 @@
 
 </section>
 
+<script src="app.js"></script>
+
+</body>
+</html>
 
 <script src="app.js"></script>
 
